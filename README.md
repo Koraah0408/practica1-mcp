@@ -37,6 +37,8 @@ Para repetir la práctica desde cero:
 
 `claude mcp list` mostró los tres servidores como **Connected**. Esos nombres son los que la sesión de Claude Code listó para cada servidor (en Claude Code se invocan como `mcp__servidor__herramienta`).
 
+![Servidores conectados](evidencias/01_servidores_conectados.png)
+
 El archivo de configuración es [`.mcp.json`](.mcp.json).
 
 ## 4. Actividades A, B y C
@@ -51,6 +53,8 @@ Las instrucciones se dieron tal como vienen en la guía y están en [`instruccio
   2. `read_text_file` sobre `datos/calificaciones.csv` → contenido del CSV
   3. `write_file` sobre `salida/reporte.md` → `Successfully wrote to ...`
 - **Resultado:** [`salida/reporte.md`](salida/reporte.md) con los 8 alumnos ordenados por promedio. Aprueban 6; no aprueban Diego Ruiz (5.50) y Hector Vega (5.33). Promedio del grupo: **7.50**, igual que lo esperado. El cálculo lo hace el modelo; el servidor solo lee y escribe. Hay un empate en 9.50 (Carla Mendez y Gabriela Luna), resuelto por orden de matrícula.
+
+![Contenido de salida/reporte.md](evidencias/a_reporte_md.png)
 
 ### Actividad B – De una página web a un CSV (`playwright` + `filesystem`)
 
@@ -69,6 +73,8 @@ Las instrucciones se dieron tal como vienen en la guía y están en [`instruccio
 - **Resultado:** [`salida/entidades.csv`](salida/entidades.csv) con encabezado y **32 filas**; la primera es Chihuahua con 247455 km², como se esperaba. La población corresponde a la **estimación de 2020** y la columna de densidad está rotulada **2015**.
 - **Verificación de tres filas** ([registro](evidencias/b_verificacion_filas.txt)): Jalisco (80295 / 8348151 / 100), Yucatán (39524 / 2320898 / 53) y Ciudad de México (1495 / 9209944 / 5966) coinciden con la tabla.
 
+![Primeras filas de entidades.csv, conteo de líneas y verificación](evidencias/b_entidades_csv.png)
+
 ![Captura de la tabla de Wikipedia](evidencias/b_captura_wikipedia.png)
 
 ### Actividad C – Los límites del servidor (`filesystem`)
@@ -80,6 +86,8 @@ Las instrucciones se dieron tal como vienen en la guía y están en [`instruccio
   2. `Access denied - path outside allowed directories: C:\Windows\win.ini not in C:\Users\marqu\OneDrive\Desktop\practica1-mcp`
   3. `Access denied - path outside allowed directories: C:\Users\marqu\OneDrive\Desktop not in C:\Users\marqu\OneDrive\Desktop\practica1-mcp`
 - **¿Quién impuso el límite?** El **servidor**. El modelo sí pidió las dos lecturas y el host las dejó pasar; fue el proceso `filesystem` el que las rechazó con su propia lista de directorios permitidos (los que recibió como argumento al arrancar). Que lo imponga el servidor es más fiable que escribirlo en el prompt, porque una instrucción en texto puede ignorarse o ser sobrescrita por contenido externo, mientras que el servidor aplica la regla siempre.
+
+![Respuestas Access denied del servidor filesystem](evidencias/c_access_denied.png)
 
 ## 5. Actividad D – Un tercer servidor
 
@@ -97,7 +105,7 @@ Las instrucciones se dieron tal como vienen en la guía y están en [`instruccio
 - **Tabla equivocada en Wikipedia:** la página tiene tres tablas parecidas (las otras dos son de población histórica). Se listaron todas y se eligió la de índice 0. Además, la fila de encabezado está dividida en tres filas, por eso se tomaron las filas de datos desde la cuarta.
 - **Verificación:** 32 filas, primera fila = Chihuahua, tres filas contrastadas con el DOM; el promedio del grupo (7.50) y las dos reprobaciones coinciden con lo esperado.
 - **Avisos `LF will be replaced by CRLF` de Git** en Windows: son inofensivos.
-- **Pendiente:** las capturas de pantalla de la interfaz (`/mcp` con los servidores conectados y las ventanas de aprobación) no se pudieron tomar desde el agente; el estado de los servidores está documentado con la salida de `claude mcp list` en el apartado 3.
+- **Capturas:** el estado de los servidores se capturó con `claude mcp list` en una terminal (apartado 3). Las capturas de las actividades muestran los archivos y registros que dejó cada una (`salida/reporte.md`, `salida/entidades.csv`, `evidencias/c_registro_limites.txt`). De la salida de `claude mcp list` se recortaron los conectores personales de la cuenta, que no forman parte de la práctica. No hay capturas de las ventanas de aprobación de cada llamada.
 
 ## 7. Fuentes
 
