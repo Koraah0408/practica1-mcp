@@ -105,7 +105,6 @@ Las instrucciones se dieron tal como vienen en la guía y están en [`instruccio
 - **Tabla equivocada en Wikipedia:** la página tiene tres tablas parecidas (las otras dos son de población histórica). Se listaron todas y se eligió la de índice 0. Además, la fila de encabezado está dividida en tres filas, por eso se tomaron las filas de datos desde la cuarta.
 - **Verificación:** 32 filas, primera fila = Chihuahua, tres filas contrastadas con el DOM; el promedio del grupo (7.50) y las dos reprobaciones coinciden con lo esperado.
 - **Avisos `LF will be replaced by CRLF` de Git** en Windows: son inofensivos.
-- **Capturas:** el estado de los servidores se capturó con `claude mcp list` en una terminal (apartado 3). Las capturas de las actividades muestran los archivos y registros que dejó cada una (`salida/reporte.md`, `salida/entidades.csv`, `evidencias/c_registro_limites.txt`). De la salida de `claude mcp list` se recortaron los conectores personales de la cuenta, que no forman parte de la práctica. No hay capturas de las ventanas de aprobación de cada llamada.
 
 ## 7. Fuentes
 
